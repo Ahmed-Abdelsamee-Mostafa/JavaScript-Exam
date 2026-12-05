@@ -1,81 +1,3 @@
-let questions = [
-    {
-        question: "1. Which keyword declares a constant in JavaScript?",
-        answers: ["var", "let", "const", "define"],
-        correctAnswer: "const"
-    },
-    {
-        question: "2. What is the result of typeof null?",
-        answers: ["null", "undefined", "object", "number"],
-        correctAnswer: "object"
-    },
-    {
-        question: "3. Which method converts JSON string into an object?",
-        answers: ["JSON.parse()", "JSON.stringify()", "parse.JSON()", "toObject()"],
-        correctAnswer: "JSON.parse()"
-    },
-    {
-        question: "4. Which symbol is used for single-line comments?",
-        answers: ["//", "#", "/* */", "<!-- -->"],
-        correctAnswer: "//"
-    },
-    {
-        question: "5. Which operator checks both value and type?",
-        answers: ["==", "!=", "===", "!=="],
-        correctAnswer: "==="
-    },
-    {
-        question: "6. Which company developed JavaScript?",
-        answers: ["Microsoft", "Netscape", "Google", "Oracle"],
-        correctAnswer: "Netscape"
-    },
-    {
-        question: "7. Which function adds an element to the end of an array?",
-        answers: ["push()", "pop()", "shift()", "unshift()"],
-        correctAnswer: "push()"
-    },
-    {
-        question: "8. Which keyword defines a class in ES6?",
-        answers: ["function", "class", "constructor", "object"],
-        correctAnswer: "class"
-    },
-    {
-        question: "9. What is the default value of uninitialized variables?",
-        answers: ["null", "undefined", "0", "NaN"],
-        correctAnswer: "undefined"
-    },
-    {
-        question: "10. Which method joins all array elements into a string?",
-        answers: ["join()", "push()", "pop()", "slice()"],
-        correctAnswer: "join()"
-    },
-    {
-        question: "11. Which loop runs at least once?",
-        answers: ["for", "while", "do...while", "for...in"],
-        correctAnswer: "do...while"
-    },
-    {
-        question: "12. Which object is the top-level object in browsers?",
-        answers: ["document", "window", "global", "this"],
-        correctAnswer: "window"
-    },
-    {
-        question: "13. Which method converts a number to a string?",
-        answers: ["toString()", "String()", "Number()", "parseInt()"],
-        correctAnswer: "toString()"
-    },
-    {
-        question: "14. What does isNaN('text') return?",
-        answers: ["true", "false", "NaN", "undefined"],
-        correctAnswer: "true"
-    },
-    {
-        question: "15. Which event fires when a user clicks a button?",
-        answers: ["onmouseover", "onclick", "onchange", "onload"],
-        correctAnswer: "onclick"
-    }
-];
-
 let questionText = document.getElementById("questionText");
 let answers = document.getElementById("answers");
 
@@ -94,13 +16,16 @@ let examScreen = document.getElementById("examScreen");
 
 let currentQuestion = 0;
 
+let questions = [];
 let userAnswers = [];
 
-function displayQuestion() {
 
-    questionText.innerText = questions[currentQuestion].question;
 
-    answers.innerHTML = "";
+function displayQuestion(){
+
+    questionText.innerText = questions[currentQuestion].id + ". " +
+                             questions[currentQuestion].question
+    answers.innerHTML = ""
 
     if (currentQuestion === 0) {
         prevBtn.hidden = true;
@@ -118,25 +43,27 @@ function displayQuestion() {
           nextButton.innerText = "Next";
     }
 
-    for (let i = 0; i < questions[currentQuestion].answers.length; i++) {
+    for(let i = 0;i < questions[currentQuestion].options.length;i++) {
 
         let answerDiv = document.createElement("div");
-
         let radio = document.createElement("input");
 
         radio.type = "radio";
         radio.name = "answer";
-        radio.value = questions[currentQuestion].answers[i]
+        radio.value = questions[currentQuestion].options[i]
         radio.id = "answer" + i;
 
+
         let label = document.createElement("label");
-        label.innerText = questions[currentQuestion].answers[i];
+        label.innerText = questions[currentQuestion].options[i];
         label.htmlFor = "answer" + i;
+
 
         answerDiv.appendChild(radio);
         answerDiv.appendChild(label);
-
         answers.appendChild(answerDiv);
+
+
 
         radio.addEventListener("change", function () {
 
@@ -151,6 +78,7 @@ function displayQuestion() {
 }
 
 let score = 0;
+
 
 nextButton.addEventListener("click", function () {
 
@@ -167,7 +95,7 @@ nextButton.addEventListener("click", function () {
    finishExam();
     }
 
-});
+})
 
 previousButton.addEventListener("click", function () {
 
@@ -179,7 +107,9 @@ previousButton.addEventListener("click", function () {
         displayQuestion();
         }
 
-});
+})
+
+
 
     function calculateScore() {
     score = 0;
@@ -192,6 +122,7 @@ previousButton.addEventListener("click", function () {
 
     }
 }
+
 
 let minutes = 2;
 let seconds = 0;
@@ -231,6 +162,7 @@ function finishExam() {
 
     calculateScore()
 
+
     let radios = answers.querySelectorAll("input");
 
     radios.forEach(function(radio) {
@@ -262,11 +194,25 @@ startButton.addEventListener("click", function() {
 alert("Please enter your name before starting the exam");
     }
     else {
-         startScreen.hidden = true;
-    examScreen.hidden = false;
+          xhr = new XMLHttpRequest();
 
-    displayQuestion();
+          xhr.open("GET", "data.json", true);
 
-    startTimer();
+          xhr.send("");
+          xhr.onreadystatechange = function(){
+
+                if(xhr.readyState == 4 && xhr.status ==200){
+                    questions = JSON.parse(xhr.responseText);
+
+                    startScreen.hidden = true;
+                examScreen.hidden = false;
+
+                displayQuestion();
+                startTimer();
+                }
+
+          }
+         
+
     }
-});
+})
