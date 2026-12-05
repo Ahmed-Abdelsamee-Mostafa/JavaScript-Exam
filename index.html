@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript Exam</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+    <!-- Start Screen -->
+    <div id="startScreen">
+
+        <h1>JavaScript Exam</h1>
+
+        <label for="username">Enter your name:</label>
+        <input type="text" id="username">
+
+        <button type="button" id="startBtn">Start Exam</button>
+
+    </div>
+
+
+    <!-- Exam Screen -->
+    <div id="examScreen" hidden>
+
+        <h1>JavaScript Exam</h1>
+
+        <h3 id="timer">Time Left: 02:00</h3>
+
+        <p id="questionText"></p>
+
+        <div id="answers">
+
+            <!-- <input type="radio" name="answer" id="answer1" value="var">
+            <label for="answer1">var</label>
+
+            <input type="radio" name="answer" id="answer2" value="let">
+            <label for="answer2">let</label>
+
+            <input type="radio" name="answer" id="answer3" value="const">
+            <label for="answer3">const</label>
+
+            <input type="radio" name="answer" id="answer4" value="define">
+            <label for="answer4">define</label> -->
+
+            <!-- Answers will be added using JavaScript -->
+
+        </div>
+        
+        <br>
+        
+        <button type="button" id="prevBtn">Previous</button>
+
+        <button type="button" id="nextBtn">Next</button>
+
+        <p id="result" hidden></p>
+
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+
+</html>

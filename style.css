@@ -1,0 +1,22 @@
+#timer {
+    color: red;
+}
+
+#result {
+    color: red;
+    font-weight: bold;
+}
+
+button {
+    padding: 10px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#answers {
+    display: flex;
+    gap: 20px;
+}
